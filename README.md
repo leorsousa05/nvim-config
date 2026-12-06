@@ -5,7 +5,12 @@
   </picture>
 </p>
 
-# nvim-config
+<p align="center">
+  <a href="https://neovim.io"><img src="https://img.shields.io/badge/Neovim-0.12%2B-57A143?logo=neovim&logoColor=white" alt="Neovim 0.12+"></a>
+  <a href="https://www.lua.org"><img src="https://img.shields.io/badge/Lua-2C2D72?logo=lua&logoColor=white" alt="Lua"></a>
+  <a href="https://github.com/folke/lazy.nvim"><img src="https://img.shields.io/badge/plugins-lazy.nvim-blue" alt="lazy.nvim"></a>
+  <a href="https://github.com/leorsousa05/nvim-config/commits/main"><img src="https://img.shields.io/github/last-commit/leorsousa05/nvim-config" alt="Last commit"></a>
+</p>
 
 My personal Neovim configuration: LSP, Treesitter, completion, fuzzy finding, a file explorer, formatting, and a start screen, all managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
