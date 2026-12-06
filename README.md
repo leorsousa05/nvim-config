@@ -17,6 +17,12 @@ My personal Neovim configuration: LSP, Treesitter, completion, fuzzy finding, a 
 > [!NOTE]
 > This is my personal setup, shared as a reference. Feel free to copy pieces you like, but expect to adjust keymaps and languages to your own workflow.
 
+## Screenshots
+
+![Start screen](assets/screenshot-dashboard.png)
+
+![Editing a Lua file with the explorer, statusline, and Treesitter highlighting](assets/screenshot-editor.png)
+
 ## Features
 
 - **Plugin management** with lazy.nvim, with a lockfile for reproducible setups
