@@ -1,0 +1,97 @@
+# nvim-config
+
+My personal Neovim configuration: LSP, Treesitter, completion, fuzzy finding, a file explorer, formatting, and a start screen, all managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
+
+> [!NOTE]
+> This is my personal setup, shared as a reference. Feel free to copy pieces you like, but expect to adjust keymaps and languages to your own workflow.
+
+## Features
+
+- **Plugin management** with lazy.nvim, with a lockfile for reproducible setups
+- **LSP** through `nvim-lspconfig` and `mason.nvim`, with servers for Lua, Python, TypeScript, Bash, JSON, and C
+- **Completion** with `blink.cmp`
+- **Treesitter** highlighting for the main languages
+- **Fuzzy finding** with Telescope and the native fzf matcher
+- **File explorer** with `neo-tree.nvim`, and jump-by-label with `flash.nvim`
+- **Formatting** with `conform.nvim` (Stylua, Ruff, Prettier), format on save
+- **Git** signs, diffs, and file history
+- **UI**: Catppuccin Mocha, Lualine, bufferline, Noice, and indent guides
+- **Start screen** with recent files and quick actions
+
+## Requirements
+
+- Neovim 0.12 or newer
+- `git`, `make`, and a C compiler (for `telescope-fzf-native`)
+- [ripgrep](https://github.com/BurntSushi/ripgrep#installation) (for live grep)
+- Node.js and npm (for language servers and the Treesitter CLI)
+- [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/tree/master/crates/cli) (compiles parsers)
+
+## Installation
+
+Back up your current configuration first, then clone this repository into the Neovim config path:
+
+```sh
+git clone https://github.com/leorsousa05/nvim-config ~/.config/nvim
+nvim
+```
+
+On first launch, lazy.nvim installs the plugins and Mason installs the language servers and formatters. Restart Neovim once it finishes.
+
+> [!TIP]
+> Run `:checkhealth` after the first launch to confirm the LSP, Treesitter, and providers are working.
+
+## Structure
+
+```
+init.lua                  Entry point
+lua/
+├── config/
+│   ├── options.lua       Editor options and leader key
+│   └── lazy.lua          lazy.nvim bootstrap and plugin import
+└── plugins/
+    ├── dashboard.lua     Start screen (mini.starter)
+    ├── editor.lua        Telescope, neo-tree, git, formatting, search, diffs
+    ├── lsp.lua           Completion, LSP, Mason, formatters
+    ├── markdown.lua      Markdown rendering
+    ├── navigation.lua    flash.nvim and harpoon
+    ├── session.lua       Session restore
+    ├── terminal.lua      Floating terminal
+    ├── treesitter.lua    Parsers and highlighting
+    └── ui.lua            Theme, statusline, bufferline, notifications, indent guides
+```
+
+Each plugin lives in the file for its area, with its keymaps next to its config.
+
+## Keymaps
+
+The leader key is `<Space>`. Press it and wait to see the options through which-key.
+
+| Keys | Action |
+| --- | --- |
+| `<leader>ff` | Find files |
+| `<leader>fg` | Live grep |
+| `<leader>fb` | Buffers |
+| `<leader>fr` | Recent files |
+| `<leader>fR` | Search and replace (grug-far) |
+| `<leader>e` | Toggle file explorer |
+| `<leader>j` | Jump to a location (flash) |
+| `<leader>a` / `<leader>h` | Mark file / open Harpoon menu |
+| `<leader>1`–`<leader>4` | Jump to Harpoon file 1–4 |
+| `gd` | Go to definition |
+| `<leader>rn` | Rename symbol |
+| `<leader>ca` | Code action |
+| `<leader>d` | Line diagnostics |
+| `<leader>cf` | Format buffer |
+| `<leader>xx` | Diagnostics list (trouble) |
+| `<leader>gd` / `<leader>gh` | Git diff / file history |
+| `<C-\>` | Toggle terminal |
+| `<Tab>` / `<S-Tab>` | Next / previous buffer |
+| `<leader>qs` | Restore session |
+
+## Customization
+
+- Add a plugin by creating a file in `lua/plugins/` that returns a lazy.nvim spec. It is imported automatically.
+- Change the languages for Treesitter in `lua/plugins/treesitter.lua`, for LSP servers in `lua/plugins/lsp.lua`, and for formatters in `formatters_by_ft` in `lua/plugins/editor.lua`.
+
+> [!WARNING]
+> `lazy-lock.json` pins exact plugin versions. Run `:Lazy update` only when you want to upgrade everything, and commit the new lockfile.
