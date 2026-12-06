@@ -1,11 +1,6 @@
-```text
-███╗   ██╗
-████╗  ██║
-██╔██╗ ██║
-██║╚██╗██║
-██║ ╚████║
-╚═╝  ╚═══╝
-```
+<p align="center">
+  <img src="assets/logo.svg" width="480" alt="NEOVIM">
+</p>
 
 # nvim-config
 
