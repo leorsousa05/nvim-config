@@ -1,8 +1,13 @@
-<p align="center">
-  <img src="assets/logo.svg" width="120" alt="nvim-config logo">
-</p>
+```text
+███╗   ██╗
+████╗  ██║
+██╔██╗ ██║
+██║╚██╗██║
+██║ ╚████║
+╚═╝  ╚═══╝
+```
 
-<h1 align="center">nvim-config</h1>
+# nvim-config
 
 My personal Neovim configuration: LSP, Treesitter, completion, fuzzy finding, a file explorer, formatting, and a start screen, all managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
