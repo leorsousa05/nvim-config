@@ -61,7 +61,7 @@ lua/
 │   ├── options.lua       Editor options and leader key
 │   └── lazy.lua          lazy.nvim bootstrap and plugin import
 └── plugins/
-    ├── dashboard.lua     Start screen (mini.starter)
+    ├── dashboard.lua     Start screen (snacks.dashboard)
     ├── editor.lua        Telescope, neo-tree, git, formatting, search, diffs
     ├── lsp.lua           Completion, LSP, Mason, formatters
     ├── markdown.lua      Markdown rendering
