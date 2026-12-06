@@ -19,3 +19,4 @@ opt.cursorline = true
 opt.undofile = true
 opt.updatetime = 250
 opt.scrolloff = 8
+opt.fillchars:append({ eob = " " }) -- esconde o "~" nas linhas vazias depois do fim do buffer

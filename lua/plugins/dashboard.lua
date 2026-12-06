@@ -26,6 +26,14 @@ return {
             { icon = nf(0xf011), key = "q", desc = "Sair", action = ":qa" },
           },
         },
+        -- Caminho sem "~": o snacks usa ":~" por padrão. ":." mostra relativo ao cwd, ou absoluto
+        formats = {
+          file = function(item)
+            local fname = vim.fn.fnamemodify(item.file, ":.")
+            local dir, file = fname:match("^(.*)/(.+)$")
+            return dir and { { dir .. "/", hl = "dir" }, { file, hl = "file" } } or { { fname, hl = "file" } }
+          end,
+        },
         sections = {
           { section = "header", padding = 1 },
           { section = "keys", gap = 1, padding = 1 },
