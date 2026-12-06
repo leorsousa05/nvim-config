@@ -17,15 +17,20 @@ My personal Neovim configuration: LSP, Treesitter, completion, fuzzy finding, a 
 > [!NOTE]
 > This is my personal setup, shared as a reference. Feel free to copy pieces you like, but expect to adjust keymaps and languages to your own workflow.
 
-## Screenshots
+## Features
 
-![Start screen](assets/screenshot-dashboard.png)
+### Start screen
+
+Opening `nvim` without a file shows recent files, quick actions, and the startup time.
+
+![Start screen with quick actions and recent files](assets/screenshot-dashboard.png)
+
+### Editing
+
+Code editing with LSP, Treesitter, completion, a file explorer, and fuzzy finding.
 
 ![Editing a Lua file with the explorer, statusline, and Treesitter highlighting](assets/screenshot-editor.png)
 
-## Features
-
-- **Plugin management** with lazy.nvim, with a lockfile for reproducible setups
 - **LSP** through `nvim-lspconfig` and `mason.nvim`, with servers for Lua, Python, TypeScript, Bash, JSON, and C
 - **Completion** with `blink.cmp`
 - **Treesitter** highlighting for the main languages
@@ -34,7 +39,10 @@ My personal Neovim configuration: LSP, Treesitter, completion, fuzzy finding, a 
 - **Formatting** with `conform.nvim` (Stylua, Ruff, Prettier), format on save
 - **Git** signs, diffs, and file history
 - **UI**: Catppuccin Mocha, Lualine, bufferline, Noice, and indent guides
-- **Start screen** with recent files and quick actions
+
+### Plugin management
+
+lazy.nvim with a lockfile, so the setup is reproducible.
 
 ## Requirements
 
